@@ -153,19 +153,19 @@ public unsafe sealed class Inputs : IInputHook
     private static int BuildControllerInput(DiJoystickState* state)
     {
         int input = 0;
-        AddIfPressed(ref input, state->Buttons[0], Input.Cross);
-        AddIfPressed(ref input, state->Buttons[1], Input.Circle);
-        AddIfPressed(ref input, state->Buttons[2], Input.Square);
-        AddIfPressed(ref input, state->Buttons[3], Input.Triangle);
-        AddIfPressed(ref input, state->Buttons[4], Input.LB);
-        AddIfPressed(ref input, state->Buttons[5], Input.RB);
-        AddIfPressed(ref input, state->Buttons[6], Input.Select);
-        AddIfPressed(ref input, state->Buttons[7], Input.Start);
+        AddIfPressed(ref input, state->Buttons[0], InputType.Cross);
+        AddIfPressed(ref input, state->Buttons[1], InputType.Circle);
+        AddIfPressed(ref input, state->Buttons[2], InputType.Square);
+        AddIfPressed(ref input, state->Buttons[3], InputType.Triangle);
+        AddIfPressed(ref input, state->Buttons[4], InputType.L1);
+        AddIfPressed(ref input, state->Buttons[5], InputType.R1);
+        AddIfPressed(ref input, state->Buttons[6], InputType.Select);
+        AddIfPressed(ref input, state->Buttons[7], InputType.Start);
         AddPov(ref input, state->Pov[0]);
         return input;
     }
 
-    private static void AddIfPressed(ref int input, byte button, Input mappedInput)
+    private static void AddIfPressed(ref int input, byte button, InputType mappedInput)
     {
         if ((button & 0x80) != 0)
         {
@@ -182,19 +182,19 @@ public unsafe sealed class Inputs : IInputHook
 
         if (pov >= 31500 || pov <= 4500)
         {
-            input |= (int)Input.Up;
+            input |= (int)InputType.Up;
         }
         if (pov >= 4500 && pov <= 13500)
         {
-            input |= (int)Input.Right;
+            input |= (int)InputType.Right;
         }
         if (pov >= 13500 && pov <= 22500)
         {
-            input |= (int)Input.Down;
+            input |= (int)InputType.Down;
         }
         if (pov >= 22500 && pov <= 31500)
         {
-            input |= (int)Input.Left;
+            input |= (int)InputType.Left;
         }
     }
 
@@ -207,7 +207,7 @@ public unsafe sealed class Inputs : IInputHook
     private static string FormatInputs(int inputMask)
     {
         var names = new List<string>();
-        foreach (Input input in Enum.GetValues<Input>())
+        foreach (InputType input in Enum.GetValues<InputType>())
         {
             int value = (int)input;
             if (value != 0 && (inputMask & value) != 0)
@@ -222,23 +222,6 @@ public unsafe sealed class Inputs : IInputHook
     [UnmanagedFunctionPointer(CallingConvention.Winapi)]
     private delegate void KeyboardMaskFunction(int currentInput);
     private delegate void ControllerPollFunction(nuint stateAddress, int result);
-
-    [Flags]
-    private enum Input
-    {
-        Select = 0x1,
-        Start = 0x8,
-        Up = 0x10,
-        Right = 0x20,
-        Down = 0x40,
-        Left = 0x80,
-        LB = 0x400,
-        RB = 0x800,
-        Triangle = 0x1000,
-        Circle = 0x2000,
-        Cross = 0x4000,
-        Square = 0x8000
-    }
 
     [StructLayout(LayoutKind.Sequential, Pack = 1)]
     private struct DiJoystickState
