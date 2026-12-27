@@ -1,11 +1,11 @@
 {
   "ModId": "p3ppc.InputLibrary",
   "ModName": "Persona 3 Portable Input Library",
-  "ModAuthor": "NORADEX",
+  "ModAuthor": "Noradex",
   "ModVersion": "1.0.0",
-  "ModDescription": "Lets other mods read keys and gamepad input through one shared API.",
+  "ModDescription": "Shared keyboard and gamepad input for other P3P mods.",
   "ModDll": "p3ppc.InputLibrary.dll",
-  "ModIcon": "",
+  "ModIcon": "Preview.png",
   "ModR2RManagedDll32": "",
   "ModR2RManagedDll64": "x64/p3ppc.InputLibrary.dll",
   "ModNativeDll32": "",
@@ -24,6 +24,10 @@
     "ModConfig\\\\.json"
   ],
   "PluginData": {
+    "GameBanana": {
+      "ItemType": "Mod",
+      "ItemId": 744616
+    },
     "GitHubDependencies": {
       "IdToConfigMap": {
         "reloaded.sharedlib.hooks": {
@@ -46,5 +50,5 @@
   "SupportedAppId": [
     "P3P.exe"
   ],
-  "ProjectUrl": ""
+  "ProjectUrl": "https://gamebanana.com/mods/744616"
 }

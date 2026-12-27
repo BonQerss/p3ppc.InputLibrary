@@ -23,7 +23,7 @@ public class Mod : ModBase
 
         _inputs = new Inputs(hooks);
         context.ModLoader.AddOrReplaceController<IInputHook>(context.Owner, _inputs);
-        Utils.Log("Input controller ready.");
+        Utils.LogDebug("Input controller ready.");
     }
 
     public override void ConfigurationUpdated(Config configuration)

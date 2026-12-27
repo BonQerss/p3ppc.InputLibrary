@@ -12,13 +12,11 @@ internal static class Utils
 
     private static ILogger? _logger;
     private static Config _config = new();
-    private static ProcessModule? _module;
 
     public static void Initialise(ILogger logger, Config config)
     {
         _logger = logger;
         _config = config;
-        _module = Process.GetCurrentProcess().MainModule ?? throw new InvalidOperationException("The P3P main module is unavailable.");
     }
 
     public static void UpdateConfiguration(Config config) => _config = config;
@@ -33,31 +31,29 @@ internal static class Utils
         }
     }
 
-    public static void LogError(string message) => _logger?.WriteLine($"{Prefix} ERROR: {message}", Color.Red);
+    public static void LogError(string message) => _logger?.WriteLine($"{Prefix} {message}", Color.Red);
 
-    public static void LogError(string message, Exception exception) => _logger?.WriteLine($"{Prefix} ERROR: {message}: {exception.Message}", Color.Red);
+    public static void LogError(string message, Exception exception) => _logger?.WriteLine($"{Prefix} {message}: {exception.Message}", Color.Red);
 
     public static void SigScan(string pattern, string name, Action<nuint> onFound)
     {
         try
         {
             using Process process = Process.GetCurrentProcess();
-            using var scanner = new Scanner(process, _module!);
+            ProcessModule module = process.MainModule!;
+            using var scanner = new Scanner(process, module);
             var result = scanner.FindPattern(pattern);
-
             if (!result.Found)
             {
-                LogError($"Could not find {name}.");
+                LogError($"Couldn't find {name}, so input won't work.");
                 return;
             }
 
-            nuint address = (nuint)_module!.BaseAddress + (nuint)result.Offset;
-            LogDebug($"Resolved {name}.");
-            onFound(address);
+            onFound((nuint)module.BaseAddress + (nuint)result.Offset);
         }
         catch (Exception exception)
         {
-            LogError($"Failed to scan for {name}.", exception);
+            LogError($"Couldn't set up {name}", exception);
         }
     }
 }

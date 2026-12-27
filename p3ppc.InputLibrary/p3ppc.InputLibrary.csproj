@@ -11,6 +11,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Content Include="ModConfig.json"><CopyToOutputDirectory>Always</CopyToOutputDirectory></Content>
+    <Content Include="Preview.png" CopyToOutputDirectory="PreserveNewest" Condition="Exists('Preview.png')" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Reloaded.Memory.Sigscan" Version="3.1.9" />
